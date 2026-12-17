@@ -1,0 +1,7 @@
+/test/
+/dist/
+/scripts/
+Dockerfile
+.dockerignore
+.git/
+*.mcpb

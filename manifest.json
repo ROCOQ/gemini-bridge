@@ -1,0 +1,62 @@
+{
+  "$schema": "https://raw.githubusercontent.com/anthropics/mcpb/main/schemas/mcpb-manifest-v0.4.schema.json",
+  "manifest_version": "0.4",
+  "name": "gemini-bridge",
+  "display_name": "Gemini & Nano Banana",
+  "version": "1.0.0",
+  "description": "Use Google Gemini (text, vision, Google Search) and Nano Banana image generation from Claude.",
+  "long_description": "Adds three tools to Claude: gemini_ask (ask a Gemini model, with files and optional Google Search grounding), gemini_image (create or edit images with Nano Banana / Nano Banana Pro) and gemini_models. Needs a Gemini API key from Google AI Studio.",
+  "author": { "name": "gemini-bridge contributors" },
+  "license": "MIT",
+  "keywords": ["gemini", "nano banana", "image generation", "google"],
+  "server": {
+    "type": "node",
+    "entry_point": "src/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/src/index.js"],
+      "env": {
+        "GEMINI_API_KEY": "${user_config.gemini_api_key}",
+        "GEMINI_OUTPUT_DIR": "${user_config.output_dir}",
+        "GEMINI_TEXT_MODEL": "${user_config.text_model}",
+        "GEMINI_IMAGE_MODEL": "${user_config.image_model}"
+      }
+    }
+  },
+  "tools": [
+    { "name": "gemini_ask", "description": "Ask a Gemini model (files, PDFs, images, video, Google Search grounding)." },
+    { "name": "gemini_image", "description": "Create or edit images with Nano Banana / Nano Banana Pro." },
+    { "name": "gemini_models", "description": "List the Gemini model ids available to your key." }
+  ],
+  "user_config": {
+    "gemini_api_key": {
+      "type": "string",
+      "title": "Gemini API key",
+      "description": "Create one at https://aistudio.google.com/apikey",
+      "sensitive": true,
+      "required": true
+    },
+    "output_dir": {
+      "type": "directory",
+      "title": "Image folder",
+      "description": "Where generated images are saved.",
+      "default": "${HOME}/Pictures/gemini-bridge",
+      "required": false
+    },
+    "text_model": {
+      "type": "string",
+      "title": "Default text model",
+      "description": "Gemini model id used by gemini_ask by default.",
+      "default": "gemini-pro-latest",
+      "required": false
+    },
+    "image_model": {
+      "type": "string",
+      "title": "Default image model",
+      "description": "Nano Banana model id used by gemini_image by default.",
+      "default": "gemini-3.1-flash-image",
+      "required": false
+    }
+  },
+  "compatibility": { "platforms": ["darwin", "win32", "linux"], "runtimes": { "node": ">=20.0.0" } }
+}
