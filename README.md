@@ -12,7 +12,7 @@ Il marche dans les trois endroits :
 
 | Où | Comment | Section |
 |---|---|---|
-| **Claude Desktop** (discussions + projets) | double-clic sur `gemini-bridge.mcpb` | [1](#1-claude-desktop-discussions-et-projets) |
+| **Claude Desktop** (discussions + projets) | double-clic sur [`gemini-bridge.mcpb`](https://github.com/ROCOQ/gemini-bridge/releases/latest/download/gemini-bridge.mcpb) | [1](#1-claude-desktop-discussions-et-projets) |
 | **Claude Code** | `./scripts/install-claude-code.sh` (serveur + skill + sous-agent) | [2](#2-claude-code) |
 | **claude.ai web / mobile** (discussions + projets) | connecteur personnalisé hébergé (Cloud Run…) + skill | [3](#3-claudeai-web-et-mobile) |
 
@@ -39,7 +39,8 @@ facturation sur le projet. Vérifie les tarifs à jour sur <https://ai.google.de
 ## 1. Claude Desktop (discussions et projets)
 
 1. Installe [Node.js 20+](https://nodejs.org) si ce n'est pas déjà fait.
-2. Construis `dist/gemini-bridge.mcpb` avec `./scripts/build.sh` après avoir cloné le dépôt.
+2. Télécharge [`gemini-bridge.mcpb`](https://github.com/ROCOQ/gemini-bridge/releases/latest/download/gemini-bridge.mcpb)
+   (ou construis-le : `./scripts/build.sh` dans le dépôt cloné).
 3. Double-clique dessus (ou Claude Desktop → **Réglages → Extensions → Installer une extension**).
 4. Colle ta clé API Gemini, choisis le dossier où enregistrer les images, active l'extension.
 
@@ -104,7 +105,8 @@ Active-le ensuite dans une discussion ou un projet via le menu des outils (« + 
 
 ### c) Ajouter le skill (optionnel mais conseillé)
 
-claude.ai → **Réglages → Capacités → Skills → Importer** → `dist/gemini-skill.zip`.
+claude.ai → **Réglages → Capacités → Skills → Importer** →
+[`gemini-skill.zip`](https://github.com/ROCOQ/gemini-bridge/releases/latest/download/gemini-skill.zip).
 
 En mode distant, le serveur ne lit pas tes fichiers locaux : pour modifier une image,
 joins-la à la discussion, et Claude la passe à l'outil (URL `https://` ou `data:`).
