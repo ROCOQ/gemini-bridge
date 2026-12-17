@@ -39,7 +39,7 @@ facturation sur le projet. Vérifie les tarifs à jour sur <https://ai.google.de
 ## 1. Claude Desktop (discussions et projets)
 
 1. Installe [Node.js 20+](https://nodejs.org) si ce n'est pas déjà fait.
-2. Récupère `dist/gemini-bridge.mcpb` (ou construis-le : `./scripts/build.sh`).
+2. Construis `dist/gemini-bridge.mcpb` avec `./scripts/build.sh` après avoir cloné le dépôt.
 3. Double-clique dessus (ou Claude Desktop → **Réglages → Extensions → Installer une extension**).
 4. Colle ta clé API Gemini, choisis le dossier où enregistrer les images, active l'extension.
 
@@ -50,7 +50,7 @@ Les images sont enregistrées en pleine résolution dans le dossier choisi
 ## 2. Claude Code
 
 ```bash
-git clone <ce dépôt> gemini-bridge
+git clone https://github.com/ROCOQ/gemini-bridge.git
 ```
 
 ```bash
